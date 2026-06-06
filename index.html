@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iStart — Apple техніка та сервіс у Кременчуці</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black:#000; --coal:#111; --coal2:#1a1a1a; --coal3:#222;
+      --red:#FF0000; --red-d:#cc0000; --red-glow:rgba(255,0,0,0.35);
+      --white:#fff; --silver:#8E8E93; --border:rgba(255,255,255,0.08);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--black); color:var(--white); line-height:1.6; overflow-x:hidden; }
+    ::-webkit-scrollbar{width:5px} ::-webkit-scrollbar-track{background:var(--coal)} ::-webkit-scrollbar-thumb{background:var(--red);border-radius:3px}
+
+    /* ── UTILS ── */
+    .container{max-width:1200px;margin:0 auto;padding:0 24px}
+    .section{padding:100px 0}
+    .tag{display:inline-block;background:rgba(255,0,0,0.12);color:var(--red);border:1px solid rgba(255,0,0,0.3);border-radius:50px;padding:6px 18px;font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:20px}
+    .section-title{font-size:clamp(26px,5vw,46px);font-weight:900;letter-spacing:-0.035em;line-height:1.08;margin-bottom:14px}
+    .section-sub{font-size:16px;color:var(--silver);max-width:560px;line-height:1.75}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:50px;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;border:none;transition:all .3s cubic-bezier(.4,0,.2,1);white-space:nowrap;font-family:inherit}
+    .btn-red{background:var(--red);color:#fff}
+    .btn-red:hover{background:var(--red-d);transform:translateY(-2px);box-shadow:0 8px 30px var(--red-glow)}
+    .btn-outline{background:transparent;color:var(--white);border:1.5px solid var(--red)}
+    .btn-outline:hover{background:var(--red);color:#fff;transform:translateY(-2px);box-shadow:0 8px 30px var(--red-glow)}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ══ HEADER ══ */
+header{position:fixed;top:0;left:0;right:0;z-index:900;background:rgba(0,0,0,0.78);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid var(--border);transition:background .3s}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.logo{font-size:22px;font-weight:900;letter-spacing:-0.04em;text-decoration:none;display:flex;align-items:center;gap:1px;flex-shrink:0}
+.logo img{width:19px;height:19px;object-fit:contain;margin-right:4px}
+.logo .i-part{color:var(--white)}.logo .start-part{color:var(--red)}
+nav{display:flex;align-items:center;gap:2px}
+nav a{color:rgba(255,255,255,.75);text-decoration:none;font-size:14px;font-weight:500;padding:8px 13px;border-radius:8px;transition:all .2s;white-space:nowrap}
+nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.header-cta{font-size:14px;padding:10px 20px}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;border-radius:8px;border:none;background:transparent}
+
+    /* ══ HERO ══ */
+    .hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:68px}
+    .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 65% 50%,rgba(255,0,0,.08) 0%,transparent 70%),radial-gradient(ellipse 40% 50% at 20% 80%,rgba(255,0,0,.04) 0%,transparent 60%)}
+    .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;position:relative;z-index:2;padding:80px 0 60px}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,0,0,.1);border:1px solid rgba(255,0,0,.25);border-radius:50px;padding:6px 16px 6px 8px;font-size:12px;font-weight:600;color:#ff4444;letter-spacing:.5px;margin-bottom:26px}
+    .hero-eyebrow .dot{width:7px;height:7px;background:var(--red);border-radius:50%;animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+    .hero h1{font-size:clamp(30px,5.5vw,62px);font-weight:900;letter-spacing:-0.04em;line-height:1.05;margin-bottom:20px}
+    .hero h1 .accent{color:var(--red)}
+    .hero-sub{font-size:clamp(14px,2vw,17px);color:var(--silver);line-height:1.75;margin-bottom:36px;max-width:480px}
+    .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-img-wrap{position:relative;display:flex;justify-content:center;align-items:center}
+    .hero-img-glow{position:absolute;width:360px;height:360px;background:radial-gradient(circle,rgba(255,0,0,.18) 0%,transparent 70%);border-radius:50%}
+    .hero-img{width:100%;max-width:400px;height:540px;object-fit:cover;border-radius:24px;position:relative;z-index:1;box-shadow:0 40px 100px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06)}
+    .hero-badges{position:absolute;bottom:24px;left:-16px;display:flex;flex-direction:column;gap:10px;z-index:2}
+    .hero-badge{background:rgba(17,17,17,.92);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px;min-width:170px}
+    .hero-badge .badge-icon{font-size:18px}
+    .hero-badge .badge-text{font-size:11px;font-weight:600;color:var(--silver)}
+    .hero-badge .badge-text strong{display:block;font-size:12px;color:#fff}
+    .hero-stats{display:flex;gap:36px;margin-top:44px;padding-top:28px;border-top:1px solid var(--border)}
+    .stat-num{font-size:26px;font-weight:800;color:var(--red);letter-spacing:-0.04em}
+    .stat-label{font-size:11px;color:var(--silver);font-weight:500}
+
+    /* ══ SERVICES ══ */
+    .services{background:var(--coal)}
+    .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}
+    .service-card{background:var(--coal2);border:1px solid var(--border);border-radius:16px;padding:30px 22px;transition:all .35s cubic-bezier(.4,0,.2,1);cursor:pointer;position:relative;overflow:hidden}
+    .service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s;border-radius:16px 16px 0 0}
+    .service-card:hover{border-color:rgba(255,0,0,.3);transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+    .service-card:hover::before{transform:scaleX(1)}
+    .service-icon{width:52px;height:52px;background:rgba(255,0,0,.1);border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:18px;border:1px solid rgba(255,0,0,.2)}
+    .service-card h3{font-size:17px;font-weight:700;margin-bottom:9px}
+    .service-card p{font-size:13px;color:var(--silver);line-height:1.65}
+    .service-link{display:inline-flex;align-items:center;gap:6px;color:var(--red);font-size:13px;font-weight:600;text-decoration:none;margin-top:16px;transition:gap .2s}
+    .service-card:hover .service-link{gap:10px}
+
+    /* ══ CATALOG ══ */
+    .catalog-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;flex-wrap:wrap;gap:20px}
+    .catalog-tabs{display:flex;gap:8px;flex-wrap:wrap}
+    .tab-btn{padding:8px 18px;border-radius:50px;border:1px solid var(--border);background:transparent;color:var(--silver);font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;font-family:inherit}
+    .tab-btn.active,.tab-btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+    .products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .product-card{background:var(--coal);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all .35s cubic-bezier(.4,0,.2,1);position:relative;cursor:pointer}
+    .product-card:hover{transform:translateY(-8px);border-color:rgba(255,0,0,.28);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+    .product-thumb{overflow:hidden;height:230px;position:relative}
+    .product-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}
+    .product-card:hover .product-img{transform:scale(1.06)}
+    .product-badge{position:absolute;top:13px;left:13px;padding:4px 12px;border-radius:50px;font-size:11px;font-weight:700;letter-spacing:.5px}
+    .badge-new{background:var(--red);color:#fff}
+    .badge-used{background:rgba(0,0,0,.75);color:var(--silver);border:1px solid var(--border)}
+    .badge-avail{position:absolute;top:13px;right:13px;background:rgba(0,200,100,.15);border:1px solid rgba(0,200,100,.3);color:#00c864;padding:4px 10px;border-radius:50px;font-size:10px;font-weight:700;letter-spacing:.5px}
+    .product-body{padding:18px}
+    .product-name{font-size:15px;font-weight:700;margin-bottom:3px}
+    .product-spec{font-size:12px;color:var(--silver);margin-bottom:14px}
+    .product-footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .product-price{font-size:20px;font-weight:800;letter-spacing:-0.03em}
+    .product-price span{font-size:12px;font-weight:400;color:var(--silver)}
+    .btn-details{padding:9px 18px;font-size:12px;border-radius:50px;background:rgba(255,0,0,.12);color:var(--red);border:1px solid rgba(255,0,0,.25);font-weight:600;cursor:pointer;font-family:inherit;transition:all .25s;white-space:nowrap}
+    .btn-details:hover{background:var(--red);color:#fff;border-color:var(--red)}
+
+    /* ══ PRODUCT MODAL ══ */
+    .pmodal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);z-index:2000;align-items:center;justify-content:center;padding:16px;animation:fadeOverlay .25s ease}
+    .pmodal-overlay.active{display:flex}
+    @keyframes fadeOverlay{from{opacity:0}to{opacity:1}}
+    .pmodal{background:#111;border:1px solid rgba(255,255,255,.1);border-radius:22px;width:100%;max-width:860px;max-height:92vh;overflow-y:auto;position:relative;animation:scaleUp .3s cubic-bezier(.34,1.56,.64,1)}
+    @keyframes scaleUp{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+    .pmodal-close{position:sticky;top:0;z-index:10;display:flex;justify-content:flex-end;padding:14px 16px 0;pointer-events:none}
+    .pmodal-close-btn{pointer-events:all;background:rgba(255,255,255,.1);border:none;color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:background .2s;flex-shrink:0}
+    .pmodal-close-btn:hover{background:var(--red)}
+    .pmodal-inner{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0 0 32px}
+    .pmodal-gallery{padding:0 28px 0 28px}
+    .pmodal-main-img{width:100%;height:300px;object-fit:cover;border-radius:14px;margin-bottom:10px;display:block}
+    .pmodal-thumbs{display:flex;gap:8px}
+    .pmodal-thumb{width:72px;height:58px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent;transition:all .2s;opacity:.65;flex-shrink:0}
+    .pmodal-thumb.active,.pmodal-thumb:hover{border-color:var(--red);opacity:1}
+    .pmodal-info{padding:0 28px 0 16px}
+    .pmodal-badge-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+    .pmodal-condition-badge{padding:4px 12px;border-radius:50px;font-size:11px;font-weight:700}
+    .pmodal-avail-badge{background:rgba(0,200,100,.15);border:1px solid rgba(0,200,100,.3);color:#00c864;padding:4px 12px;border-radius:50px;font-size:11px;font-weight:700}
+    .pmodal-name{font-size:22px;font-weight:900;letter-spacing:-0.03em;margin-bottom:4px}
+    .pmodal-price{font-size:28px;font-weight:900;color:var(--red);letter-spacing:-0.04em;margin-bottom:18px}
+    .pmodal-price span{font-size:15px;color:var(--silver);font-weight:400}
+    .pmodal-section-label{font-size:11px;font-weight:700;color:var(--silver);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
+    .mem-btns{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+    .mem-btn{padding:8px 18px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--silver);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:inherit}
+    .mem-btn.active,.mem-btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+    .pmodal-specs{background:var(--coal2);border-radius:12px;padding:14px 16px;margin-bottom:18px;display:flex;flex-direction:column;gap:9px}
+    .spec-row{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+    .spec-row .spec-label{color:var(--silver)}
+    .spec-row .spec-val{font-weight:600;color:#fff;text-align:right}
+    .spec-sep{height:1px;background:var(--border);margin:2px 0}
+    .pmodal-btns{display:flex;flex-direction:column;gap:10px}
+    .btn-modal-buy{width:100%;padding:14px;border-radius:12px;background:var(--red);color:#fff;border:none;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .25s}
+    .btn-modal-buy:hover{background:var(--red-d);box-shadow:0 8px 28px var(--red-glow)}
+    .btn-modal-call{width:100%;padding:13px;border-radius:12px;background:rgba(255,255,255,.06);color:#fff;border:1px solid var(--border);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .25s;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px}
+    .btn-modal-call:hover{background:rgba(255,255,255,.1)}
+
+    /* ══ ORDER MODAL ══ */
+    .omodal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);backdrop-filter:blur(10px);z-index:3000;align-items:center;justify-content:center;padding:16px}
+    .omodal-overlay.active{display:flex;animation:fadeOverlay .2s ease}
+    .omodal{background:#111;border:1px solid rgba(255,255,255,.1);border-radius:22px;width:100%;max-width:440px;padding:36px 32px;position:relative;animation:scaleUp .28s cubic-bezier(.34,1.56,.64,1)}
+    .omodal-close-btn{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.08);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+    .omodal-close-btn:hover{background:var(--red)}
+    .omodal h3{font-size:20px;font-weight:800;margin-bottom:6px}
+    .omodal-product-tag{background:rgba(255,0,0,.1);border:1px solid rgba(255,0,0,.2);color:var(--red);border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;margin-bottom:22px;display:block}
+    .omodal-form{display:flex;flex-direction:column;gap:12px}
+    .omodal-input{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:10px;color:#fff;font-size:14px;padding:13px 16px;font-family:inherit;outline:none;transition:border-color .2s;width:100%}
+    .omodal-input:focus{border-color:var(--red)}
+    .omodal-submit{background:var(--red);color:#fff;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .25s}
+    .omodal-submit:hover{background:var(--red-d);box-shadow:0 6px 20px var(--red-glow)}
+    .omodal-success{text-align:center;padding:12px 0}
+    .omodal-success .ok-icon{font-size:52px;margin-bottom:14px}
+    .omodal-success h3{font-size:22px;font-weight:800;margin-bottom:10px}
+    .omodal-success p{font-size:14px;color:var(--silver);line-height:1.7}
+
+    /* ══ SERVICE CENTER ══ */
+    .service-center{background:var(--coal)}
+    .sc-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+    .sc-img{width:100%;height:440px;object-fit:cover;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+    .sc-badge{background:var(--red);border-radius:14px;padding:16px 20px;text-align:center;display:inline-block;margin-top:16px}
+    .sc-badge .num{font-size:32px;font-weight:900;letter-spacing:-0.04em}
+    .sc-badge .lbl{font-size:11px;font-weight:600;opacity:.85}
+    .repair-list{list-style:none;margin:22px 0 28px;display:flex;flex-direction:column;gap:10px}
+    .repair-list li{display:flex;align-items:center;gap:11px;font-size:14px;color:rgba(255,255,255,.85)}
+    .repair-list li::before{content:'';width:6px;height:6px;background:var(--red);border-radius:50%;flex-shrink:0}
+
+    /* ── ACCORDION PRICE LIST ── */
+    .accordion{margin-top:32px}
+    .acc-title-row{font-size:15px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+    .acc-title-row .red-dot{width:8px;height:8px;background:var(--red);border-radius:50%;display:inline-block}
+    .acc-item{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:8px;transition:border-color .2s}
+    .acc-item.open{border-color:rgba(255,0,0,.3)}
+    .acc-header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;cursor:pointer;background:var(--coal2);transition:background .2s;user-select:none}
+    .acc-header:hover{background:var(--coal3)}
+    .acc-header-left{display:flex;align-items:center;gap:12px}
+    .acc-icon{font-size:18px}
+    .acc-label{font-size:14px;font-weight:600}
+    .acc-from{font-size:12px;color:var(--silver)}
+    .acc-price{font-size:16px;font-weight:800;color:var(--red)}
+    .acc-arrow{width:22px;height:22px;background:rgba(255,255,255,.07);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;transition:transform .3s;flex-shrink:0}
+    .acc-item.open .acc-arrow{transform:rotate(180deg)}
+    .acc-body{max-height:0;overflow:hidden;transition:max-height .35s cubic-bezier(.4,0,.2,1),padding .3s}
+    .acc-item.open .acc-body{max-height:400px}
+    .acc-body-inner{padding:0 18px 16px;background:var(--coal2)}
+    .acc-table{width:100%;border-collapse:collapse;margin-top:4px}
+    .acc-table tr{border-bottom:1px solid var(--border)}
+    .acc-table tr:last-child{border-bottom:none}
+    .acc-table td{padding:8px 0;font-size:13px}
+    .acc-table td:first-child{color:var(--silver)}
+    .acc-table td:last-child{text-align:right;font-weight:600;color:#fff}
+
+    /* ══ TRADE-IN ══ */
+    .tradein-wrap{background:var(--coal2);border:1px solid var(--border);border-radius:20px;padding:36px;margin-top:28px}
+    .tradein-wrap h3{font-size:20px;font-weight:800;margin-bottom:6px}
+    .tradein-wrap > p{font-size:14px;color:var(--silver);margin-bottom:28px;line-height:1.6}
+    .steps-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+    .step-box{display:flex;flex-direction:column;gap:6px}
+    .step-num{font-size:10px;font-weight:800;color:var(--red);letter-spacing:1.5px;text-transform:uppercase}
+    .step-label{font-size:13px;font-weight:600;color:#fff;margin-bottom:4px}
+    .ti-select{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:10px;color:#fff;font-size:14px;padding:12px 14px;font-family:inherit;appearance:none;outline:none;transition:border-color .2s;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%238E8E93' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:calc(100% - 14px) center}
+    .ti-select:focus{border-color:var(--red)}
+    .ti-select option{background:#1a1a1a}
+    .ti-btn{width:100%;padding:14px;border-radius:12px;background:var(--red);color:#fff;border:none;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .25s;margin-top:4px}
+    .ti-btn:hover{background:var(--red-d);box-shadow:0 6px 22px var(--red-glow)}
+    .ti-result{margin-top:14px;padding:14px 18px;background:rgba(255,0,0,.07);border:1px solid rgba(255,0,0,.22);border-radius:10px;font-size:14px;display:none;line-height:1.7}
+    .ti-result.show{display:block}
+    .ti-result-price{font-size:22px;font-weight:900;color:var(--red);letter-spacing:-0.03em;display:block;margin:4px 0 2px}
+
+    /* ══ WHY ══ */
+    .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+    .why-card{background:var(--coal);border:1px solid var(--border);border-radius:16px;padding:30px;text-align:center;transition:all .3s}
+    .why-card:hover{border-color:rgba(255,0,0,.3);transform:translateY(-4px)}
+    .why-icon{font-size:34px;margin-bottom:14px}
+    .why-card h3{font-size:16px;font-weight:700;margin-bottom:9px}
+    .why-card p{font-size:13px;color:var(--silver);line-height:1.65}
+
+    /* ══ MAP ══ */
+    .map-section{background:var(--black)}
+    .map-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:48px;align-items:start}
+    .map-contacts{display:flex;flex-direction:column;gap:18px}
+    .contact-item{display:flex;align-items:flex-start;gap:14px;background:var(--coal);border:1px solid var(--border);border-radius:14px;padding:18px}
+    .contact-item .c-icon{font-size:22px;flex-shrink:0;margin-top:1px}
+    .contact-item h4{font-size:13px;font-weight:700;color:var(--silver);letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px}
+    .contact-item p,.contact-item a{font-size:15px;font-weight:600;color:#fff;text-decoration:none;line-height:1.5}
+    .contact-item a:hover{color:var(--red)}
+    .map-wrap{border-radius:20px;overflow:hidden;border:1px solid var(--border);height:420px;position:relative}
+    .map-wrap iframe{width:100%;height:100%;border:0;display:block;filter:grayscale(1) invert(1) contrast(0.85) brightness(0.9)}
+    .social-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+    .social-btn{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;transition:all .25s;border:1px solid var(--border)}
+    .tg-btn{background:rgba(0,136,204,.12);color:#29b6f6;border-color:rgba(0,136,204,.22)}
+    .tg-btn:hover{background:rgba(0,136,204,.22);transform:translateY(-2px)}
+    .vb-btn{background:rgba(112,65,169,.12);color:#9c6dd8;border-color:rgba(112,65,169,.22)}
+    .vb-btn:hover{background:rgba(112,65,169,.22);transform:translateY(-2px)}
+
+    /* ══ CTA BANNER ══ */
+    .cta-banner{background:linear-gradient(135deg,#1a0000 0%,#0d0d0d 50%,#1a0000 100%);border-top:1px solid rgba(255,0,0,.2);border-bottom:1px solid rgba(255,0,0,.2);padding:80px 0;text-align:center}
+    .cta-banner h2{font-size:clamp(24px,5vw,48px);font-weight:900;letter-spacing:-0.04em;margin-bottom:14px}
+    .cta-banner p{color:var(--silver);font-size:16px;margin-bottom:34px}
+    .cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+    /* ══ FOOTER ══ */
+    footer{background:#080808;border-top:1px solid var(--border);padding:64px 0 28px}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:52px}
+    .footer-brand .logo{font-size:24px;margin-bottom:14px;display:flex}
+    .footer-brand p{font-size:14px;color:var(--silver);line-height:1.7;max-width:300px}
+    footer h4{font-size:13px;font-weight:700;letter-spacing:.6px;margin-bottom:16px;color:#fff;text-transform:uppercase}
+    footer ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+    footer ul li a{color:var(--silver);text-decoration:none;font-size:14px;transition:color .2s}
+    footer ul li a:hover{color:#fff}
+    .footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+    .footer-bottom p{font-size:13px;color:var(--silver)}
+    .shipping-badge{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:50px;padding:8px 16px;font-size:12px;font-weight:600;color:var(--silver)}
+
+    /* ══ RESPONSIVE ══ */
+    @media(max-width:1024px){
+      .services-grid{grid-template-columns:repeat(2,1fr)}
+      .products-grid{grid-template-columns:repeat(2,1fr)}
+      .why-grid{grid-template-columns:repeat(2,1fr)}
+      .sc-grid{grid-template-columns:1fr}
+      .map-grid{grid-template-columns:1fr}
+      .pmodal-inner{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:36px}
+    }
+    @media(max-width:768px){
+      nav,.header-cta{display:none}
+      .burger{display:flex}
+      .section{padding:64px 0}
+      .hero-grid{grid-template-columns:1fr;gap:36px;text-align:center;padding:56px 0 36px}
+      .hero-btns{justify-content:center}
+      .hero-sub{margin:0 auto 36px}
+      .hero-img{max-width:100%;height:340px}
+      .hero-img-wrap{order:-1}
+      .hero-stats{justify-content:center;gap:24px}
+      .hero-badges{display:none}
+      .services-grid{grid-template-columns:1fr 1fr;gap:12px}
+      .products-grid{grid-template-columns:1fr}
+      .why-grid{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr;gap:28px}
+      .footer-bottom{flex-direction:column;text-align:center}
+      .steps-row{grid-template-columns:1fr}
+      .map-wrap{height:300px}
+      .pmodal-gallery,.pmodal-info{padding:0 18px}
+      .pmodal-inner{padding-bottom:24px}
+      .pmodal-main-img{height:240px}
+      .omodal{padding:28px 20px}
+      .tradein-wrap{padding:24px 18px}
+    }
+    @media(max-width:480px){
+      .services-grid{grid-template-columns:1fr}
+      .sc-grid{gap:28px}
+      .catalog-header{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header id="main-header">
+  <div class="container">
+    <div class="header-inner">
+        <a href="#" class="logo">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="Apple" style="filter: invert(1);">
+          <span class="i-part">i</span><span class="start-part">START</span>
+        </a>
+      <nav>
+        <a href="#catalog">Каталог</a>
+        <a href="#tradein">Викуп та Обмін</a>
+        <a href="#service">Сервіс</a>
+        <a href="#map-section">Контакти</a>
+      </nav>
+      <a href="tel:0969388182" class="btn btn-red header-cta">📞 Зателефонувати</a>
+      <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#catalog" class="mobile-link">Каталог</a>
+  <a href="#tradein" class="mobile-link">Викуп та Обмін</a>
+  <a href="#service" class="mobile-link">Сервіс</a>
+  <a href="#map-section" class="mobile-link">Контакти</a>
+  <a href="tel:0969388182" class="btn btn-red">📞 096-938-8182</a>
+</div>
+
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow"><span class="dot"></span> Кременчук · Ваш Apple-простір</div>
+        <h1>iStart —<br/>Apple техніка<br/>та сервіс у<br/><span class="accent">Кременчуці</span></h1>
+        <p class="hero-sub">Твій надійний простір Apple: Викуп, Обмін, Продаж та Професійний Ремонт. Працюємо без вихідних — знайди свій ідеальний пристрій або здай старий вигідно.</p>
+        <div class="hero-btns">
+          <a href="#catalog" class="btn btn-red" style="font-size:15px;padding:15px 32px">Дивитись каталог</a>
+          <a href="#tradein" class="btn btn-outline" style="font-size:15px;padding:15px 32px">Оцінити свій iPhone</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="stat-num">500+</div><div class="stat-label">Задоволених клієнтів</div></div>
+          <div><div class="stat-num">4 роки</div><div class="stat-label">На ринку</div></div>
+          <div><div class="stat-num">1 день</div><div class="stat-label">Термін ремонту</div></div>
+        </div>
+      </div>
+      <div class="hero-img-wrap">
+        <div class="hero-img-glow"></div>
+        <img src="https://images.pexels.com/photos/18525573/pexels-photo-18525573.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="iPhone 15 Pro" class="hero-img" />
+        <div class="hero-badges">
+          <div class="hero-badge"><span class="badge-icon">🛡️</span><div class="badge-text"><strong>Гарантія якості</strong>На всі пристрої</div></div>
+          <div class="hero-badge"><span class="badge-icon">🚚</span><div class="badge-text"><strong>Доставка по Україні</strong>Нова Пошта · Укрпошта</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ SERVICES ══════════════ -->
+<section class="section services" id="services">
+  <div class="container">
+    <div class="reveal">
+      <span class="tag">Наші послуги</span>
+      <h2 class="section-title">Все що потрібно<br/>для вашого Apple</h2>
+      <p class="section-sub">Ми надаємо повний спектр послуг — від продажу до ремонту. Усе в одному місці.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">🛒</div>
+        <h3>Продаж техніки</h3>
+        <p>Б/В та нові пристрої у відмінному стані: iPhone, MacBook, iPad, AirPods, Apple Watch, а також аксесуари.</p>
+        <a href="#catalog" class="service-link">Переглянути каталог →</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">💰</div>
+        <h3>Викуп техніки</h3>
+        <p>Швидко та вигідно купуємо вашу Apple-техніку. Оцінка за 10 хвилин — гроші одразу на руки.</p>
+        <a href="#tradein" class="service-link">Дізнатися ціну →</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🔄</div>
+        <h3>Trade-in / Обмін</h3>
+        <p>Програма обміну: здай старий iPhone і отримай новий із знижкою. Максимально вигідно для тебе.</p>
+        <a href="#tradein" class="service-link">Оцінити обмін →</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🔧</div>
+        <h3>Сервісний ремонт</h3>
+        <p>Професійний ремонт будь-якої складності. Заміна екранів, акумуляторів, роз'ємів. Гарантія на роботи.</p>
+        <a href="#service" class="service-link">До сервісу →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ CATALOG ══════════════ -->
+<section class="section" id="catalog" style="background:var(--black)">
+  <div class="container">
+    <div class="catalog-header reveal">
+      <div>
+        <span class="tag">Вітрина товарів</span>
+        <h2 class="section-title">Каталог техніки</h2>
+        <p class="section-sub">Перевірені пристрої з гарантією. Кожен пристрій проходить ретельну діагностику.</p>
+      </div>
+      <div class="catalog-tabs">
+        <button class="tab-btn active" data-filter="all">Всі</button>
+        <button class="tab-btn" data-filter="iphone">iPhone</button>
+        <button class="tab-btn" data-filter="mac">MacBook</button>
+        <button class="tab-btn" data-filter="other">iPad / Watch</button>
+      </div>
+    </div>
+
+    <div class="products-grid" id="products-grid">
+
+      <!-- iPhone 15 Pro -->
+      <div class="product-card reveal" data-cat="iphone"
+           data-product='{"id":1,"name":"iPhone 15 Pro","cond":"Новий","condColor":"badge-new","price":"49 990","spec":"256 GB · Natural Titanium · Новий","battery":"100%","box":"Повна (коробка, кабель, документи)","warranty":"12 місяців від магазину","memories":["128 GB","256 GB","512 GB"],"imgs":["https://images.pexels.com/photos/18525573/pexels-photo-18525573.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=500","https://images.pexels.com/photos/16004744/pexels-photo-16004744.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=500","https://images.pexels.com/photos/12743408/pexels-photo-12743408.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=500"]}'>
+        <div class="product-thumb">
+          <img src="https://images.pexels.com/photos/18525573/pexels-photo-18525573.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=460&w=640" alt="iPhone 15 Pro" class="product-img" />
+        </div>
+        <span class="product-badge badge-new">Новий</span>
+        <span class="badge-avail">В наявності</span>
+        <div class="product-body">
+          <div class="product-name">iPhone 15 Pro</div>
+          <div class="product-spec">256 GB · Natural Titanium · Новий</div>
+          <div class="product-footer">
+            <div class="product-price">49 990 <span>грн</span></div>
+            <button class="btn-details">Детальніше</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- iPhone 14 Pro Max -->
+      <div class="product-card reveal" data-cat="iphone"
+           data-product='{"id":2,"name":"iPhone 14 Pro Max","cond":"Б/В (стан A)","condColor":"badge-used","price":"38 500","spec":"256 GB · Space Black · Б/В","battery":"89%","box":"Коробка, кабель","warranty":"3 місяці від магазину","memories":["128 GB","256 GB","512 GB"],"imgs":["https://images.pexels.com/photos/16004744/pexels-photo-16004744.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=500","https://images.pexels.com/photos/18525573/pexels-photo-18525573.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=500","https://images.pexels.com/photos/29020349/pexels-photo-29020349.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=500"]}'>
+        <div class="product-thumb">
+          <img src="https://images.pexels.com/photos/16004744/pexels-photo-16004744.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=460&w=640" alt="iPhone 14 Pro Max" class="product-img" />
+        </div>
+        <span class="product-badge badge-used">Б/В</span>
+        <span class="badge-avail">В наявності</span>
+        <div class="product-body">
+          <div class="product-name">iPhone 14 Pro Max</div>
+          <div class="product-spec">256 GB · Space Black · Б/В (стан A)</div>
+          <div class="product-footer">
+            <div class="product-price">38 500 <span>грн</span></div>
+            <button class="btn-details">Детальніше</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- iPhone 13 -->
+      <div class="product-card reveal" data-cat="iphone"
+           data-product='{"id":3,"name":"iPhone 13","cond":"Б/В (стан A+)","condColor":"badge-used","price":"22 900","spec":"128 GB · Midnight · Б/В","battery":"87%","box":"Коробка, кабель","warranty":"3 місяці від магазину","memories":["128 GB","256 GB"],"imgs":["https://images.pexels.com/photos/29020349/pexels-photo-29020349.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=500","https://images.pexels.com/photos/16004744/pexels-photo-16004744.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=500","https://images.pexels.com/photos/18525573/pexels-photo-18525573.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=500"]}'>
+        <div class="product-thumb">
+          <img src="https://images.pexels.com/photos/29020349/pexels-photo-29020349.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=460&w=640" alt="iPhone 13" class="product-img" />
+        </div>
+        <span class="product-badge badge-used">Б/В</span>
+        <span class="badge-avail">В наявності</span>
+        <div class="product-body">
+          <div class="product-name">iPhone 13</div>
+          <div class="product-spec">128 GB · Midnight · Б/В (стан A+)</div>
+          <div class="product-footer">
+            <div class="product-price">22 900 <span>грн</span></div>
+            <button class="btn-details">Детальніше</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MacBook Pro -->
+      <div class="product-card reveal" data-cat="mac"
+           data-product='{"id":4,"name":"MacBook Pro 14\" M2","cond":"Б/В (стан A)","condColor":"badge-used","price":"64 900","spec":"16 GB RAM · 512 GB SSD · Space Grey","battery":"92%","box":"Коробка, зарядний адаптер 67W","warranty":"3 місяці від магазину","memories":["512 GB","1 TB"],"imgs":["https://images.pexels.com/photos/2148220/pexels-photo-2148220.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=500","https://images.pexels.com/photos/2148217/pexels-photo-2148217.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=500","https://images.pexels.com/photos/12743408/pexels-photo-12743408.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=500"]}'>
+        <div class="product-thumb">
+          <img src="https://images.pexels.com/photos/2148220/pexels-photo-2148220.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=460&w=640" alt="MacBook Pro M2" class="product-img" />
+        </div>
+        <span class="product-badge badge-used">Б/В</span>
+        <span class="badge-avail">В наявності</span>
+        <div class="product-body">
+          <div class="product-name">MacBook Pro 14" M2</div>
+          <div class="product-spec">16 GB RAM · 512 GB SSD · Space Grey</div>
+          <div class="product-footer">
+            <div class="product-price">64 900 <span>грн</span></div>
+            <button class="btn-details">Детальніше</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Apple Watch -->
+      <div class="product-card reveal" data-cat="other"
+           data-product='{"id":5,"name":"Apple Watch Series 8","cond":"Б/В (стан A)","condColor":"badge-used","price":"11 500","spec":"45 mm · GPS · Midnight Aluminium","battery":"91%","box":"Коробка, зарядний кабель","warranty":"3 місяці від магазину","memories":["45 mm"],"imgs":["https://images.pexels.com/photos/12843529/pexels-photo-12843529.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=500","https://images.pexels.com/photos/10177085/pexels-photo-10177085.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=500","https://images.pexels.com/photos/32583519/pexels-photo-32583519.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=500"]}'>
+        <div class="product-thumb">
+          <img src="https://images.pexels.com/photos/12843529/pexels-photo-12843529.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=460&w=640" alt="Apple Watch S8" class="product-img" />
+        </div>
+        <span class="product-badge badge-used">Б/В</span>
+        <span class="badge-avail">В наявності</span>
+        <div class="product-body">
+          <div class="product-name">Apple Watch Series 8</div>
+          <div class="product-spec">45 mm · GPS · Midnight Aluminium</div>
+          <div class="product-footer">
+            <div class="product-price">11 500 <span>грн</span></div>
+            <button class="btn-details">Детальніше</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- iPad Air 5 -->
+      <div class="product-card reveal" data-cat="other"
+           data-product='{"id":6,"name":"iPad Air 5 (2022)","cond":"Б/В (стан A+)","condColor":"badge-used","price":"18 200","spec":"64 GB · Wi-Fi · Blue · M1 chip","battery":"94%","box":"Коробка, кабель USB-C","warranty":"3 місяці від магазину","memories":["64 GB","256 GB"],"imgs":["https://images.pexels.com/photos/6427919/pexels-photo-6427919.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=500","https://images.pexels.com/photos/2265484/pexels-photo-2265484.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=500","https://images.pexels.com/photos/12743408/pexels-photo-12743408.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=500"]}'>
+        <div class="product-thumb">
+          <img src="https://images.pexels.com/photos/6427919/pexels-photo-6427919.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=460&w=640" alt="iPad Air 5" class="product-img" />
+        </div>
+        <span class="product-badge badge-used">Б/В</span>
+        <span class="badge-avail">В наявності</span>
+        <div class="product-body">
+          <div class="product-name">iPad Air 5 (2022)</div>
+          <div class="product-spec">64 GB · Wi-Fi · Blue · M1 chip</div>
+          <div class="product-footer">
+            <div class="product-price">18 200 <span>грн</span></div>
+            <button class="btn-details">Детальніше</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ PRODUCT DETAIL MODAL ══════════════ -->
+<div class="pmodal-overlay" id="pmodal-overlay">
+  <div class="pmodal" id="pmodal">
+    <div class="pmodal-close"><button class="pmodal-close-btn" id="pmodal-close">✕</button></div>
+    <div class="pmodal-inner">
+      <!-- Gallery -->
+      <div class="pmodal-gallery">
+        <img id="pmodal-main-img" src="" alt="" class="pmodal-main-img" />
+        <div class="pmodal-thumbs" id="pmodal-thumbs"></div>
+      </div>
+      <!-- Info -->
+      <div class="pmodal-info">
+        <div class="pmodal-badge-row">
+          <span id="pmodal-cond-badge" class="pmodal-condition-badge"></span>
+          <span class="pmodal-avail-badge">✓ В наявності</span>
+        </div>
+        <div class="pmodal-name" id="pmodal-name"></div>
+        <div class="pmodal-price" id="pmodal-price"></div>
+
+        <div class="pmodal-section-label" id="pmodal-mem-label">Обʼєм пам'яті</div>
+        <div class="mem-btns" id="pmodal-mem-btns"></div>
+
+        <div class="pmodal-section-label">Характеристики</div>
+        <div class="pmodal-specs" id="pmodal-specs"></div>
+
+        <div class="pmodal-btns">
+          <button class="btn-modal-buy" id="pmodal-buy-btn">🛒 Забронювати в магазині</button>
+          <a href="tel:0969388182" class="btn-modal-call">📞 Зателефонувати</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════ ORDER MODAL ══════════════ -->
+<div class="omodal-overlay" id="omodal-overlay">
+  <div class="omodal" id="omodal">
+    <button class="omodal-close-btn" id="omodal-close">✕</button>
+    <div id="omodal-content">
+      <h3>Бронювання пристрою</h3>
+      <span class="omodal-product-tag" id="omodal-product-tag"></span>
+      <p style="font-size:14px;color:var(--silver);margin-bottom:20px;line-height:1.65">Залиш свій номер — ми зв'яжемось протягом 15 хвилин та підтвердимо бронювання.</p>
+      <div class="omodal-form">
+        <input type="text" class="omodal-input" id="omodal-name" placeholder="Ваше ім'я" />
+        <input type="tel" class="omodal-input" id="omodal-phone" placeholder="Номер телефону (0XX XXX XXXX)" />
+        <select class="omodal-input" id="omodal-delivery" style="appearance:none;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%238E8E93' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E&quot;);background-repeat:no-repeat;background-position:calc(100% - 14px) center">
+          <option value="">Спосіб отримання</option>
+          <option>Самовивіз (Кременчук)</option>
+          <option>Нова Пошта (по Україні)</option>
+          <option>Укрпошта</option>
+        </select>
+        <button class="omodal-submit" id="omodal-submit">✅ Підтвердити бронювання</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════ SERVICE CENTER ══════════════ -->
+<section class="section service-center" id="service">
+  <div class="container">
+    <div class="sc-grid">
+      <!-- Left image -->
+      <div class="reveal">
+        <img src="https://images.pexels.com/photos/6754839/pexels-photo-6754839.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Ремонт iPhone iStart" class="sc-img" />
+        <div class="sc-badge"><div class="num">98%</div><div class="lbl">Успішних<br/>ремонтів</div></div>
+      </div>
+
+      <!-- Right content -->
+      <div class="reveal">
+        <span class="tag">Сервісний центр</span>
+        <h2 class="section-title">Ремонтуємо<br/>будь-яку Apple-техніку</h2>
+        <p class="section-sub">Сертифіковані майстри, якісні деталі та гарантія на всі роботи. Ваш пристрій буде як новий.</p>
+        <ul class="repair-list">
+          <li>Заміна екрану — оригінальне скло, гарантія 6 місяців</li>
+          <li>Заміна акумулятора — підвищення ємності та автономності</li>
+          <li>Відновлення після потрапляння вологи</li>
+          <li>Ремонт роз'єму зарядки та кнопок</li>
+          <li>Чистка та профілактичне обслуговування</li>
+          <li>Безкоштовна діагностика — результат за 30 хвилин</li>
+        </ul>
+        <a href="tel:0969388182" class="btn btn-red">🔧 Записатись на ремонт</a>
+
+        <!-- ACCORDION PRICE LIST -->
+        <div class="accordion">
+          <div class="acc-title-row"><span class="red-dot"></span> Прайс-лист на ремонт</div>
+
+          <div class="acc-item" data-acc>
+            <div class="acc-header">
+              <div class="acc-header-left"><span class="acc-icon">📱</span><div><div class="acc-label">Заміна дисплея</div><div class="acc-from">Найпопулярніша послуга</div></div></div>
+              <div style="display:flex;align-items:center;gap:14px"><span class="acc-price">від 1 500 ₴</span><span class="acc-arrow">▼</span></div>
+            </div>
+            <div class="acc-body"><div class="acc-body-inner">
+              <table class="acc-table">
+                <tr><td>iPhone 11 / XR</td><td>від 1 500 грн</td></tr>
+                <tr><td>iPhone 12 / 12 Pro</td><td>від 1 800 грн</td></tr>
+                <tr><td>iPhone 13 / 13 Pro</td><td>від 2 200 грн</td></tr>
+                <tr><td>iPhone 14 Pro / Max</td><td>від 2 800 грн</td></tr>
+                <tr><td>iPhone 15 Pro / Max</td><td>від 3 200 грн</td></tr>
+              </table>
+            </div></div>
+          </div>
+
+          <div class="acc-item" data-acc>
+            <div class="acc-header">
+              <div class="acc-header-left"><span class="acc-icon">🔋</span><div><div class="acc-label">Заміна акумулятора</div><div class="acc-from">Гарантія 6 місяців</div></div></div>
+              <div style="display:flex;align-items:center;gap:14px"><span class="acc-price">від 800 ₴</span><span class="acc-arrow">▼</span></div>
+            </div>
+            <div class="acc-body"><div class="acc-body-inner">
+              <table class="acc-table">
+                <tr><td>iPhone X / XR / XS</td><td>від 800 грн</td></tr>
+                <tr><td>iPhone 11 серія</td><td>від 900 грн</td></tr>
+                <tr><td>iPhone 12 серія</td><td>від 1 000 грн</td></tr>
+                <tr><td>iPhone 13 серія</td><td>від 1 100 грн</td></tr>
+                <tr><td>iPhone 14 / 15 серія</td><td>від 1 300 грн</td></tr>
+              </table>
+            </div></div>
+          </div>
+
+          <div class="acc-item" data-acc>
+            <div class="acc-header">
+              <div class="acc-header-left"><span class="acc-icon">💧</span><div><div class="acc-label">Чистка від вологи</div><div class="acc-from">Діагностика безкоштовно</div></div></div>
+              <div style="display:flex;align-items:center;gap:14px"><span class="acc-price">від 400 ₴</span><span class="acc-arrow">▼</span></div>
+            </div>
+            <div class="acc-body"><div class="acc-body-inner">
+              <table class="acc-table">
+                <tr><td>Ультразвукова чистка</td><td>від 400 грн</td></tr>
+                <tr><td>Чистка + заміна роз'єму</td><td>від 700 грн</td></tr>
+                <tr><td>Відновлення після затоплення</td><td>від 900 грн</td></tr>
+              </table>
+            </div></div>
+          </div>
+
+          <div class="acc-item" data-acc>
+            <div class="acc-header">
+              <div class="acc-header-left"><span class="acc-icon">🔌</span><div><div class="acc-label">Ремонт роз'єму / кнопок</div><div class="acc-from">Швидко та надійно</div></div></div>
+              <div style="display:flex;align-items:center;gap:14px"><span class="acc-price">від 500 ₴</span><span class="acc-arrow">▼</span></div>
+            </div>
+            <div class="acc-body"><div class="acc-body-inner">
+              <table class="acc-table">
+                <tr><td>Роз'єм Lightning / USB-C</td><td>від 500 грн</td></tr>
+                <tr><td>Кнопка живлення</td><td>від 450 грн</td></tr>
+                <tr><td>Кнопки гучності</td><td>від 350 грн</td></tr>
+                <tr><td>Face ID / Touch ID</td><td>від 800 грн</td></tr>
+              </table>
+            </div></div>
+          </div>
+
+        </div><!-- /accordion -->
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ TRADE-IN ══════════════ -->
+<section class="section" id="tradein" style="background:var(--black)">
+  <div class="container">
+    <div class="reveal" style="max-width:680px;margin:0 auto;text-align:center">
+      <span class="tag">Trade-in · Викуп</span>
+      <h2 class="section-title">Оціни свій пристрій<br/>за 3 кроки</h2>
+      <p class="section-sub" style="margin:0 auto">Заповни форму нижче — ми надамо орієнтовну пропозицію та зателефонуємо для точної оцінки.</p>
+    </div>
+
+    <div class="tradein-wrap reveal" style="max-width:680px;margin:36px auto 0">
+      <h3>💱 Калькулятор Trade-in</h3>
+      <p>Отримай пропозицію за декілька секунд — без зайвих слів і торгів.</p>
+
+      <div class="steps-row">
+        <div class="step-box">
+          <div class="step-num">Крок 1</div>
+          <div class="step-label">Оберіть вашу модель</div>
+          <select class="ti-select" id="ti-device">
+            <option value="">— Вибрати модель —</option>
+            <optgroup label="iPhone">
+              <option value="iphone15">iPhone 15 / 15 Pro / Max</option>
+              <option value="iphone14">iPhone 14 / 14 Pro / Max</option>
+              <option value="iphone13">iPhone 13 / 13 Pro / Max</option>
+              <option value="iphone12">iPhone 12 / 12 Pro / Max</option>
+              <option value="iphone11">iPhone 11 / Pro / Max</option>
+              <option value="iphoneX">iPhone X / XS / XR</option>
+            </optgroup>
+            <optgroup label="Інші пристрої">
+              <option value="macbook">MacBook (будь-яка модель)</option>
+              <option value="ipad">iPad</option>
+              <option value="watch">Apple Watch</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="step-box">
+          <div class="step-num">Крок 2</div>
+          <div class="step-label">Оцініть стан пристрою</div>
+          <select class="ti-select" id="ti-cond">
+            <option value="">— Обрати стан —</option>
+            <option value="perfect">✨ Ідеальний — як новий, без подряпин</option>
+            <option value="good">👍 Хороший — дрібні подряпини</option>
+            <option value="normal">😐 Задовільний — помітні потертості</option>
+            <option value="broken">🔧 Пошкоджений — тріщини, не вмикається</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="ti-btn" id="ti-calc-btn">🔍 Отримати пропозицію</button>
+      <div class="ti-result" id="ti-result"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ WHY US ══════════════ -->
+<section class="section" style="background:var(--coal)">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <span class="tag">Чому iStart?</span>
+      <h2 class="section-title">Ми відрізняємось від інших</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal"><div class="why-icon">⚡</div><h3>Миттєва оцінка</h3><p>Оцінимо ваш пристрій за 10 хвилин та одразу запропонуємо чесну ціну без зайвих торгів.</p></div>
+      <div class="why-card reveal"><div class="why-icon">💎</div><h3>Гарантія якості</h3><p>Всі Б/В пристрої проходять повну діагностику. Ви купуєте з гарантією та впевненістю.</p></div>
+      <div class="why-card reveal"><div class="why-icon">🚀</div><h3>Відправка по Україні</h3><p>Відправляємо Новою Поштою та Укрпоштою. Безпечна упаковка — пристрій дійде в ідеальному стані.</p></div>
+      <div class="why-card reveal"><div class="why-icon">📱</div><h3>Чесна угода</h3><p>Жодних прихованих платежів. Обговорили ціну — вдарили по руках. Завжди на вашій стороні.</p></div>
+      <div class="why-card reveal"><div class="why-icon">🕙</div><h3>Без вихідних</h3><p>Працюємо щодня з 10:00 до 17:00. Завжди доступні в Telegram та Viber у зручний для вас час.</p></div>
+      <div class="why-card reveal"><div class="why-icon">🛡️</div><h3>Досвідчені майстри</h3><p>4+ роки досвіду у ремонті Apple-техніки. Ваш пристрій в надійних руках сертифікованих фахівців.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ CTA BANNER ══════════════ -->
+<div class="cta-banner">
+  <div class="container">
+    <div class="reveal">
+      <h2>Готові знайти свій<br/><span style="color:var(--red)">ідеальний Apple?</span></h2>
+      <p>Зателефонуй або напиши — відповімо одразу</p>
+      <div class="cta-btns">
+        <a href="tel:0969388182" class="btn btn-red" style="font-size:16px;padding:16px 36px">📞 096-938-8182</a>
+        <a href="https://t.me/istart_kremen" class="btn btn-outline" style="font-size:16px;padding:16px 36px" target="_blank">✈️ Написати в Telegram</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════ MAP + CONTACTS ══════════════ -->
+<section class="section map-section" id="map-section">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:44px">
+      <span class="tag">Де нас знайти</span>
+      <h2 class="section-title">Наш магазин<br/>у Кременчуці</h2>
+    </div>
+    <div class="map-grid reveal">
+      <!-- Contacts -->
+      <div class="map-contacts">
+        <div class="contact-item">
+          <span class="c-icon">📍</span>
+          <div><h4>Адреса</h4><p>м. Кременчук<br/>вул. Шевченка 28/4</p></div>
+        </div>
+        <div class="contact-item">
+          <span class="c-icon">📞</span>
+          <div><h4>Телефон</h4><a href="tel:0969388182">096-938-8182</a></div>
+        </div>
+        <div class="contact-item">
+          <span class="c-icon">🕙</span>
+          <div><h4>Графік роботи</h4><p>Без вихідних<br/>10:00 — 17:00</p></div>
+        </div>
+        <div class="contact-item">
+          <span class="c-icon">🚚</span>
+          <div><h4>Доставка</h4><p>Відправка по всій Україні<br/>Нова Пошта · Укрпошта</p></div>
+        </div>
+        <div class="contact-item" style="flex-direction:column;align-items:flex-start;gap:12px">
+          <h4 style="font-size:13px;font-weight:700;color:var(--silver);letter-spacing:.5px;text-transform:uppercase">Ми в месенджерах</h4>
+          <div class="social-row">
+            <a href="https://t.me/istart_kremen" class="social-btn tg-btn" target="_blank">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.012 9.478c-.148.658-.54.818-1.092.508l-3.02-2.226-1.455 1.4c-.16.16-.296.296-.608.296l.216-3.072 5.584-5.046c.24-.216-.054-.336-.376-.12L7.44 14.354l-2.976-.928c-.648-.2-.66-.648.136-.96l11.616-4.48c.54-.2 1.012.12.852.96l-.506-.696z"/></svg>
+              Telegram
+            </a>
+            <a href="viber://chat?number=%2B380969388182" class="social-btn vb-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11.398.002C8.638-.025 3.167.744.986 2.719.054 3.65-.002 5.25 0 6.997.002 8.747.091 10.373.19 11.47c.098 1.098.345 1.998.656 2.765.355.872.851 1.616 1.43 2.247l-2.027 7.518 7.708-2.007c.609.356 1.263.646 1.973.845 1.027.287 2.222.439 3.573.48 1.35.04 2.837-.05 4.09-.384 1.254-.333 2.276-.92 2.996-1.731.72-.812 1.147-1.848 1.299-3.024.152-1.176.093-2.507-.011-3.766-.103-1.26-.252-2.45-.457-3.384-.41-1.868-1.208-3.397-2.27-4.41C17.89.607 14.158.029 11.398.002z"/></svg>
+              Viber
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google Maps -->
+      <div class="map-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2630.2823!2d33.4195!3d49.0672!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d6d6a1bfb1e1b1%3A0x0!2z0LLRg9C70LjRhtGPINCo0LXQstGH0LXQvdC60LAsMjgsINCa0YDQtdC80LXQvdGH0YPQug!5e0!3m2!1suk!2sua!4v1700000000000!5m2!1suk!2sua&q=вулиця+Шевченка+28,+Кременчук,+Полтавська+область"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="iStart на карті — м. Кременчук, вул. Шевченка 28/4">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo"><span class="i-part">i</span><span class="start-part">START</span></a>
+        <p>Преміальний магазин Apple-техніки у Кременчуці. Продаж, викуп, обмін та ремонт. Відправка по всій Україні.</p>
+        <div class="social-row" style="margin-top:18px">
+          <a href="https://t.me/istart_kremen" class="social-btn tg-btn" target="_blank">✈️ Telegram</a>
+          <a href="viber://chat?number=%2B380969388182" class="social-btn vb-btn">📲 Viber</a>
+        </div>
+      </div>
+      <div>
+        <h4>Навігація</h4>
+        <ul>
+          <li><a href="#catalog">Каталог техніки</a></li>
+          <li><a href="#tradein">Викуп / Trade-in</a></li>
+          <li><a href="#service">Сервісний центр</a></li>
+          <li><a href="#services">Наші послуги</a></li>
+          <li><a href="#map-section">Контакти</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Послуги</h4>
+        <ul>
+          <li><a href="#service">Ремонт iPhone</a></li>
+          <li><a href="#service">Ремонт MacBook</a></li>
+          <li><a href="#service">Заміна екрану</a></li>
+          <li><a href="#service">Заміна АКБ</a></li>
+          <li><a href="#tradein">Викуп iPhone</a></li>
+          <li><a href="#tradein">Програма Trade-in</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 iStart Кременчук. Всі права захищено.</p>
+      <div class="shipping-badge">🚚 Відправка по всій Україні</div>
+      <p style="color:#444;font-size:12px">Apple та логотип Apple є торговими марками Apple Inc.</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+/* ─── BURGER ─── */
+const burger = document.getElementById('burger');
+const mobileMenu = document.getElementById('mobile-menu');
+document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => {
+  burger.classList.remove('open'); mobileMenu.classList.remove('open');
+}));
+burger.addEventListener('click', () => {
+  burger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+
+/* ─── STICKY HEADER ─── */
+const header = document.getElementById('main-header');
+window.addEventListener('scroll', () => {
+  header.style.background = window.scrollY > 40 ? 'rgba(0,0,0,.96)' : 'rgba(0,0,0,.78)';
+}, { passive: true });
+
+/* ─── SCROLL REVEAL ─── */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ─── CATALOG FILTER ─── */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('#products-grid .product-card').forEach(card => {
+      card.style.display = (f === 'all' || card.dataset.cat === f) ? '' : 'none';
+    });
+  });
+});
+
+/* ─── ACCORDION ─── */
+document.querySelectorAll('[data-acc]').forEach(item => {
+  const header = item.querySelector('.acc-header');
+  header.addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('[data-acc]').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+/* ══════════════════════════════════
+   PRODUCT MODAL
+══════════════════════════════════ */
+const pmodalOverlay = document.getElementById('pmodal-overlay');
+const pmodalClose   = document.getElementById('pmodal-close');
+let currentProductData = null;
+let currentMemory = '';
+
+function openProductModal(data) {
+  currentProductData = data;
+  currentMemory = data.memories[0];
+
+  // Main image
+  const mainImg = document.getElementById('pmodal-main-img');
+  mainImg.src = data.imgs[0];
+  mainImg.alt = data.name;
+
+  // Thumbs
+  const thumbsWrap = document.getElementById('pmodal-thumbs');
+  thumbsWrap.innerHTML = '';
+  data.imgs.forEach((src, i) => {
+    const t = document.createElement('img');
+    t.src = src; t.alt = data.name + ' ' + (i+1);
+    t.className = 'pmodal-thumb' + (i === 0 ? ' active' : '');
+    t.addEventListener('click', () => {
+      mainImg.src = src;
+      thumbsWrap.querySelectorAll('.pmodal-thumb').forEach(th => th.classList.remove('active'));
+      t.classList.add('active');
+    });
+    thumbsWrap.appendChild(t);
+  });
+
+  // Condition badge
+  const condBadge = document.getElementById('pmodal-cond-badge');
+  condBadge.textContent = data.cond;
+  if (data.condColor === 'badge-new') {
+    condBadge.style.cssText = 'background:var(--red);color:#fff';
+  } else {
+    condBadge.style.cssText = 'background:rgba(255,255,255,.08);color:var(--silver);border:1px solid var(--border)';
+  }
+
+  // Name & price
+  document.getElementById('pmodal-name').textContent = data.name;
+  document.getElementById('pmodal-price').innerHTML = data.price + ' <span>грн</span>';
+
+  // Memory buttons
+  const memWrap = document.getElementById('pmodal-mem-btns');
+  const memLabel = document.getElementById('pmodal-mem-label');
+  memWrap.innerHTML = '';
+  if (data.memories.length === 1 && (data.memories[0].includes('mm') || data.memories[0].includes('TB') === false && data.memories[0].includes('GB') === false)) {
+    memLabel.style.display = 'none'; memWrap.style.display = 'none';
+  } else {
+    memLabel.style.display = '';
+    memLabel.textContent = data.name.includes('Watch') ? 'Розмір' : (data.name.includes('MacBook') ? "Об'єм SSD" : "Об'єм пам'яті");
+    memWrap.style.display = '';
+    data.memories.forEach((m, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'mem-btn' + (i === 0 ? ' active' : '');
+      btn.textContent = m;
+      btn.addEventListener('click', () => {
+        memWrap.querySelectorAll('.mem-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMemory = m;
+      });
+      memWrap.appendChild(btn);
+    });
+  }
+
+  // Specs
+  document.getElementById('pmodal-specs').innerHTML = `
+    <div class="spec-row"><span class="spec-label">Стан акумулятора</span><span class="spec-val" style="color:#00c864">${data.battery}</span></div>
+    <div class="spec-sep"></div>
+    <div class="spec-row"><span class="spec-label">Комплектація</span><span class="spec-val">${data.box}</span></div>
+    <div class="spec-sep"></div>
+    <div class="spec-row"><span class="spec-label">Гарантія</span><span class="spec-val">${data.warranty}</span></div>
+    <div class="spec-sep"></div>
+    <div class="spec-row"><span class="spec-label">Характеристики</span><span class="spec-val">${data.spec}</span></div>
+  `;
+
+  // Buy button
+  document.getElementById('pmodal-buy-btn').onclick = () => {
+    const label = data.name + (currentMemory ? ' · ' + currentMemory : '') + ' (Б/В)';
+    openOrderModal(label, data.price + ' грн');
+  };
+
+  pmodalOverlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeProductModal() {
+  pmodalOverlay.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// Open on card click
+document.querySelectorAll('.product-card').forEach(card => {
+  card.addEventListener('click', e => {
+    if (e.target.closest('.btn-details') || e.target === card || !e.target.closest('button')) {
+      const raw = card.dataset.product;
+      if (raw) openProductModal(JSON.parse(raw));
+    }
+  });
+});
+
+pmodalClose.addEventListener('click', closeProductModal);
+pmodalOverlay.addEventListener('click', e => { if (e.target === pmodalOverlay) closeProductModal(); });
+
+
+/* ══════════════════════════════════
+   ORDER MODAL
+══════════════════════════════════ */
+const omodalOverlay = document.getElementById('omodal-overlay');
+const omodalClose   = document.getElementById('omodal-close');
+
+function openOrderModal(productLabel, price) {
+  document.getElementById('omodal-product-tag').textContent = 'Бронювання: ' + productLabel + ' — ' + price;
+  document.getElementById('omodal-name').value = '';
+  document.getElementById('omodal-phone').value = '';
+  document.getElementById('omodal-delivery').value = '';
+  // Reset content in case of previous success
+  document.getElementById('omodal-content').innerHTML = `
+    <h3>Бронювання пристрою</h3>
+    <span class="omodal-product-tag">${'Бронювання: ' + productLabel + ' — ' + price}</span>
+    <p style="font-size:14px;color:var(--silver);margin-bottom:20px;line-height:1.65">Залиш свій номер — ми зв'яжемось протягом 15 хвилин та підтвердимо бронювання.</p>
+    <div class="omodal-form">
+      <input type="text" class="omodal-input" id="omodal-name" placeholder="Ваше ім'я" />
+      <input type="tel" class="omodal-input" id="omodal-phone" placeholder="Номер телефону (0XX XXX XXXX)" />
+      <select class="omodal-input" id="omodal-delivery" style="appearance:none">
+        <option value="">Спосіб отримання</option>
+        <option>Самовивіз (Кременчук)</option>
+        <option>Нова Пошта (по Україні)</option>
+        <option>Укрпошта</option>
+      </select>
+      <button class="omodal-submit" id="omodal-submit-inner">✅ Підтвердити бронювання</button>
+    </div>
+  `;
+  document.getElementById('omodal-submit-inner').addEventListener('click', () => {
+    const n = document.getElementById('omodal-name').value.trim();
+    const p = document.getElementById('omodal-phone').value.trim();
+    if (!n || !p) { document.getElementById('omodal-name').style.borderColor = n ? 'var(--border)' : 'var(--red)'; document.getElementById('omodal-phone').style.borderColor = p ? 'var(--border)' : 'var(--red)'; return; }
+    document.getElementById('omodal-content').innerHTML = `
+      <div class="omodal-success">
+        <div class="ok-icon">✅</div>
+        <h3>Дякуємо, ${n}!</h3>
+        <p>Ми зв'яжемось з вами за номером <strong style="color:#fff">${p}</strong> протягом 15 хвилин та підтвердимо бронювання <strong style="color:var(--red)">${productLabel}</strong>.</p>
+        <br/>
+        <button class="omodal-submit" onclick="closeOrderModal()" style="margin-top:4px">Закрити</button>
+      </div>
+    `;
+  });
+
+  omodalOverlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeOrderModal() {
+  omodalOverlay.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+omodalClose.addEventListener('click', closeOrderModal);
+omodalOverlay.addEventListener('click', e => { if (e.target === omodalOverlay) closeOrderModal(); });
+
+
+/* ══════════════════════════════════
+   TRADE-IN CALCULATOR
+══════════════════════════════════ */
+const tiPrices = {
+  iphone15: { perfect:'38 000 – 44 000', good:'32 000 – 38 000', normal:'24 000 – 32 000', broken:'10 000 – 16 000' },
+  iphone14: { perfect:'28 000 – 33 000', good:'22 000 – 28 000', normal:'16 000 – 22 000', broken:'7 000 – 12 000'  },
+  iphone13: { perfect:'17 000 – 22 000', good:'13 000 – 17 000', normal:'9 000 – 13 000',  broken:'3 500 – 7 000'  },
+  iphone12: { perfect:'11 000 – 15 000', good:'8 000 – 11 000',  normal:'5 500 – 8 000',   broken:'2 000 – 4 500'  },
+  iphone11: { perfect:'7 500 – 10 500',  good:'5 500 – 7 500',   normal:'3 500 – 5 500',   broken:'1 200 – 2 800'  },
+  iphoneX:  { perfect:'4 500 – 7 000',   good:'3 000 – 4 500',   normal:'1 800 – 3 000',   broken:'700 – 1 500'    },
+  macbook:  { perfect:'40 000 – 65 000', good:'28 000 – 40 000', normal:'18 000 – 28 000', broken:'7 000 – 14 000' },
+  ipad:     { perfect:'9 000 – 18 000',  good:'6 000 – 9 000',   normal:'3 500 – 6 000',   broken:'1 000 – 2 800'  },
+  watch:    { perfect:'4 500 – 9 500',   good:'3 000 – 4 500',   normal:'1 500 – 3 000',   broken:'400 – 1 200'    },
+};
+
+const condLabels = { perfect:'✨ Ідеальний', good:'👍 Хороший', normal:'😐 Задовільний', broken:'🔧 Пошкоджений' };
+const devLabels  = {
+  iphone15:'iPhone 15 / 15 Pro / Max', iphone14:'iPhone 14 / 14 Pro / Max',
+  iphone13:'iPhone 13 / 13 Pro / Max', iphone12:'iPhone 12 / 12 Pro / Max',
+  iphone11:'iPhone 11 / Pro / Max', iphoneX:'iPhone X / XS / XR',
+  macbook:'MacBook', ipad:'iPad', watch:'Apple Watch'
+};
+
+document.getElementById('ti-calc-btn').addEventListener('click', () => {
+  const dev  = document.getElementById('ti-device').value;
+  const cond = document.getElementById('ti-cond').value;
+  const res  = document.getElementById('ti-result');
+
+  if (!dev || !cond) {
+    res.style.cssText = 'display:block;background:rgba(255,200,0,.08);border-color:rgba(255,200,0,.3);color:#ffd000';
+    res.innerHTML = '⚠️ Будь ласка, оберіть пристрій та його стан.';
+    return;
+  }
+
+  const price = tiPrices[dev]?.[cond];
+  res.style.cssText = 'display:block;background:rgba(255,0,0,.07);border-color:rgba(255,0,0,.22);color:#fff';
+  res.innerHTML = `
+    <strong>Пропозиція для ${devLabels[dev]} · ${condLabels[cond]}</strong><br/>
+    <span class="ti-result-price">${price} грн</span>
+    <span style="font-size:12px;color:var(--silver)">Орієнтовна ціна викупу або зарахування у Trade-in</span><br/><br/>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
+      <button class="ti-btn" style="margin-top:0;padding:11px 20px;font-size:13px;border-radius:10px;width:auto" onclick="openOrderModal('Trade-in: ${devLabels[dev]}','${price} грн')">📋 Залишити заявку</button>
+      <a href="tel:0969388182" style="display:inline-flex;align-items:center;gap:6px;padding:11px 20px;background:rgba(255,255,255,.07);border:1px solid var(--border);border-radius:10px;font-size:13px;font-weight:600;color:#fff;text-decoration:none">📞 Зателефонувати</a>
+    </div>
+  `;
+});
+
+/* ─── ESC key closes any modal ─── */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeProductModal(); closeOrderModal(); }
+});
+</script>
+</body>
+</html>
